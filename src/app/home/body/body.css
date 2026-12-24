@@ -1,0 +1,69 @@
+/* Service cards pin under the header and stack as you scroll */
+.stack-list {
+  view-timeline: --stack block;
+}
+.stack-card {
+  display: grid;
+  overflow: clip;
+  border-radius: 2rem;
+  background: var(--color-blush);
+  grid-template-rows: 15rem auto;
+}
+.stack-item:nth-child(3n + 2) .stack-card {
+  background: var(--color-aqua);
+}
+.stack-item:nth-child(3n) .stack-card {
+  background: var(--color-marigold);
+}
+
+@media (min-width: 768px) {
+  .stack-card {
+    grid-template: 1fr / 1fr 1fr;
+    height: min(34rem, 100svh - 8rem);
+    min-height: 24rem;
+  }
+}
+
+/* Only pin when a whole card fits on screen, so nothing gets covered before it is read */
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  .stack-item {
+    position: sticky;
+    top: calc(5.25rem + var(--i) * 0.5rem);
+  }
+  .stack-item:has(:focus-visible) {
+    z-index: 5;
+  }
+  @supports (animation-timeline: view()) {
+    .stack-card {
+      transform-origin: 50% 0;
+      animation: tuck linear both;
+      animation-timeline: --stack;
+      animation-range: exit-crossing calc(var(--i) / 6 * 100%)
+        exit-crossing calc((var(--i) + 1) / 6 * 100%);
+    }
+    .stack-item:last-child .stack-card {
+      animation: none;
+    }
+  }
+}
+
+@keyframes tuck {
+  to {
+    transform: scale(0.93);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.7);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 0.6rem rgb(74 222 128 / 0);
+  }
+}

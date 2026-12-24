@@ -1,169 +1,71 @@
-<div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-  <!-- Pricing -->
-  <div class="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-    <!-- table -->
-    <div class="mt-20 lg:mt-20">
-      <div class="lg:text-center mb-5 lg:mb-10">
-        <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-white text-center">
-          Services & Pricing
-        </h2>
-        <p class="mt-2 text-base text-gray-700 dark:text-neutral-400 text-center">
-          Quality beauty services at prices that feel just right.
-        </p>
-      </div>
-      <div
-        class="sticky top-24 z-50 mx-auto w-fit flex flex-wrap justify-center items-center gap-1 rounded-2xl px-3 py-2 mb-10 lg:mb-15 backdrop-blur-md bg-white/60 dark:bg-neutral-900/60 border border-white/20 dark:border-neutral-700/40 shadow-lg transition-all duration-300"
-        [class.hidden]="menuOpen() === true && isLargeScreen() === false"
-      >
-        @for (category of serviceCategories(); track $index) {
-          <ng-container
-            *ngTemplateOutlet="
-              navigationButton;
-              context: { serviceName: category.categoryName, sectionId: category.sectionId }
-            "
-          >
-          </ng-container>
-        }
-      </div>
-
-      @if (isLargeScreen()) {
-        <!-- lg+ -->
-        <div class="hidden lg:block">
-          <table class="w-full h-px">
-            <thead class="sticky top-0 inset-x-0 bg-white dark:bg-neutral-900">
-              <tr>
-                <th class="py-4 ps-6 pe-6 text-sm font-medium text-gray-800 text-start" scope="col">
-                  <span class="dark:text-white">Services</span>
-                </th>
-
-                <th
-                  class="w-1/4 py-4 px-6 text-lg leading-6 font-medium text-gray-800 text-center dark:text-white"
-                  scope="col"
-                >
-                  Description
-                </th>
-
-                <th
-                  class="w-1/4 py-4 px-6 text-lg leading-6 font-medium text-gray-800 text-center dark:text-white"
-                  scope="col"
-                >
-                  Price
-                </th>
-                <th
-                  class="w-1/4 py-4 px-6 text-lg leading-6 font-medium text-gray-800 text-center dark:text-white"
-                  scope="col"
-                ></th>
-              </tr>
-            </thead>
-            <tbody
-              class="border-t border-gray-200 divide-y divide-gray-200 dark:border-neutral-700 dark:divide-neutral-700"
-            >
-              @for (category of serviceCategories(); track $index) {
-                <tr id="{{ category.sectionId }}">
-                  <th
-                    class="py-3 ps-6 bg-gray-50 font-bold text-gray-800 text-start dark:bg-neutral-800 dark:text-white"
-                    colspan="5"
-                    scope="colgroup"
-                  >
-                    {{ category.categoryName }}
-                  </th>
-                </tr>
-
-                @for (service of category.services; track $index) {
-                  <tr
-                    app-service-row
-                    [serviceName]="service.serviceName"
-                    [description]="service.description"
-                    [price]="service.price"
-                    [bookingLink]="service.bookingLink"
-                  ></tr>
-                }
-              }
-            </tbody>
-          </table>
-        </div>
-        <!-- End lg+ -->
-      } @else {
-        <!-- xs to lg -->
-        <div class="space-y-24 lg:hidden">
-          @for (category of serviceCategories(); track $index) {
-            <section id="{{ category.sectionId }}">
-              <div class="px-4 mb-4">
-                <h2 class="text-lg leading-6 font-medium text-gray-800 dark:text-neutral-200">
-                  {{ category.categoryName }}
-                </h2>
-              </div>
-              @for (service of category.services; track $index) {
-                <div
-                  class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-neutral-900 dark:border-neutral-700 mb-6 overflow-hidden"
-                >
-                  <div
-                    class="bg-gray-400 border-b backdrop-blur-md py-3 px-4 flex justify-between items-center dark:bg-neutral-800 dark:border-neutral-700"
-                  >
-                    <h3 class="text-sm font-bold text-white dark:text-white">
-                      {{ service.serviceName }}
-                    </h3>
-                    <a
-                      class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-orange-400 text-white hover:bg-orange-500 focus:outline-none focus:bg-orange-500 disabled:opacity-50 disabled:pointer-events-none"
-                      href="{{ service.bookingLink }}"
-                      target="_blank"
-                    >
-                      Book now
-                    </a>
-                  </div>
-
-                  <div class="p-0">
-                    <table class="w-full border-collapse">
-                      <tbody class="divide-y divide-gray-200 dark:divide-neutral-700">
-                        <tr class="flex flex-col">
-                          <th
-                            class="pt-4 px-4 text-sm text-gray-600 text-start dark:text-neutral-400 font-semibold"
-                            scope="row"
-                          >
-                            Description
-                          </th>
-                          <td
-                            class="pb-4 px-4 text-sm font-normal text-gray-600 text-start dark:text-neutral-300"
-                          >
-                            {{ service.description }}
-                          </td>
-                        </tr>
-
-                        <tr class="flex justify-between items-center">
-                          <th
-                            class="py-4 px-4 text-sm text-gray-600 text-start dark:text-neutral-400 font-semibold"
-                            scope="row"
-                          >
-                            Price
-                          </th>
-                          <td class="py-4 px-4 text-sm font-bold text-gray-800 dark:text-white">
-                            ₹{{ service.price }}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              }
-            </section>
-          }
-        </div>
-        <!-- End xs to lg -->
-      }
-    </div>
-    <!-- End Comparison table -->
+<div class="bg-blush pb-14 pt-32 lg:pb-20 lg:pt-40">
+  <div class="wrap">
+    <h1 class="title line lg:text-7xl"><span>Services &amp; Pricing</span></h1>
+    <p class="rise mt-4 text-lg text-ink-soft" style="--d: 200ms">
+      Quality beauty services at prices that feel just right.
+    </p>
   </div>
-  <!-- End Pricing -->
 </div>
 
-<ng-template #navigationButton let-serviceName="serviceName" let-sectionId="sectionId">
-  <button
-    type="button"
-    (click)="navigateToSection(sectionId); trackServiceCategoryClicked(serviceName)"
-    class="py-2 px-3 inline-flex justify-center items-center gap-2 -ms-px first:rounded-s-lg first:ms-0 last:rounded-e-lg text-sm font-medium focus:z-10 border border-gray-200 bg-white text-gray-800 shadow-2xs hover:bg-black hover:text-white focus:outline-hidden disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-800 dark:focus:bg-neutral-800"
-    [class.!bg-black]="selectedSection() === sectionId"
-    [class.!text-white]="selectedSection() === sectionId"
-  >
-    {{ serviceName }}
-  </button>
-</ng-template>
+<nav
+  #tabs
+  class="tabs sticky top-16 z-30 overflow-x-auto bg-white shadow-sm"
+  [class.invisible]="menuOpen()"
+  aria-label="Service categories"
+>
+  <div class="wrap flex w-max min-w-full gap-2 py-3 md:justify-center">
+    @for (category of serviceCategories(); track category.sectionId) {
+      <button
+        type="button"
+        class="min-h-11 shrink-0 rounded-full px-5 font-medium transition-colors duration-300 hover:bg-blush"
+        [class]="
+          selectedSection() === category.sectionId ? 'bg-ink! text-white' : 'text-ink'
+        "
+        [attr.data-tab]="category.sectionId"
+        [attr.aria-current]="selectedSection() === category.sectionId ? 'true' : null"
+        (click)="
+          navigateToSection(category.sectionId); trackServiceCategoryClicked(category.categoryName)
+        "
+      >
+        {{ category.categoryName }}
+      </button>
+    }
+  </div>
+</nav>
+
+<div class="wrap space-y-20 py-16 lg:space-y-28 lg:py-24">
+  @for (category of serviceCategories(); track category.sectionId) {
+    <section
+      class="grid scroll-mt-40 gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16"
+      [id]="category.sectionId"
+    >
+      <div class="self-start lg:sticky lg:top-40">
+        <div appReveal class="flex items-center gap-5 lg:block">
+          <div class="size-24 shrink-0 overflow-clip rounded-full lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-3xl">
+            <img
+              class="drift size-full object-cover"
+              [src]="images[category.sectionId]"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+          <h2 class="font-display text-4xl font-semibold tracking-tight lg:mt-6 lg:text-5xl">
+            {{ category.categoryName }}
+          </h2>
+        </div>
+      </div>
+      <ul class="border-t border-[#ead9d4]">
+        @for (service of category.services; track $index) {
+          <li
+            app-service-row
+            appReveal
+            [serviceName]="service.serviceName"
+            [description]="service.description"
+            [price]="service.price"
+            [bookingLink]="service.bookingLink"
+          ></li>
+        }
+      </ul>
+    </section>
+  }
+</div>

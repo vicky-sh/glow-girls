@@ -1,23 +1,53 @@
-<!-- Image Grid -->
-<div class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 mt-30 mb-16">
-  <div class="lg:text-center mb-5 lg:mb-10">
-    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-white text-center">
-      Gallery
-    </h2>
-    <p class="mt-2 text-base text-gray-700 dark:text-neutral-400 text-center">
-      Some fotos of our parlour, we think you would like!
+<div class="bg-blush pb-14 pt-32 lg:pb-20 lg:pt-40">
+  <div class="wrap">
+    <h1 class="title line lg:text-7xl"><span>Gallery</span></h1>
+    <p class="rise mt-4 text-lg text-ink-soft" style="--d: 200ms">
+      Some photos of our parlour, we think you would like!
     </p>
   </div>
-  <!-- Image Grid -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
-    <app-gallery-card [image]="'gal1.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal2.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal3.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal4.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal5.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal6.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal7.jpg'"></app-gallery-card>
-    <app-gallery-card [image]="'gal8.jpg'"></app-gallery-card>
-  </div>
-  <!-- End Image Grid -->
 </div>
+
+<div class="wrap grid grid-cols-2 gap-3 py-14 sm:grid-cols-3 sm:gap-6 lg:py-20">
+  @for (photo of photos; track photo.id; let i = $index) {
+    <app-gallery-card
+      [class]="photo.layout"
+      [appReveal]="(i % 3) * 90"
+      [image]="'img/' + photo.id + '-sm.jpg'"
+      [alt]="photo.alt"
+      (opened)="open(i)"
+    />
+  }
+</div>
+
+<dialog
+  #lightbox
+  class="lightbox"
+  aria-label="Photo viewer"
+  (click)="$event.target === lightbox && close()"
+  (keydown.arrowleft)="step(-1)"
+  (keydown.arrowright)="step(1)"
+>
+  <div class="flex max-h-[92svh] flex-col gap-4">
+    @for (photo of [current()]; track photo.id) {
+      <img
+        class="photo min-h-0 max-w-[92vw] rounded-2xl object-contain"
+        [src]="'img/' + photo.id + '.jpg'"
+        [alt]="photo.alt"
+      />
+    }
+    <div class="flex items-center justify-between gap-3 text-white">
+      <p aria-live="polite">{{ index() + 1 }} of {{ photos.length }}</p>
+      <div class="flex gap-2">
+        <button type="button" class="round" aria-label="Previous photo" (click)="step(-1)">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button type="button" class="round" aria-label="Next photo" (click)="step(1)">
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+        <button type="button" class="round" aria-label="Close" (click)="close()">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>

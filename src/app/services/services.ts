@@ -1,24 +1,27 @@
 import {
-  AfterViewInit,
   Component,
+  effect,
+  ElementRef,
   HostListener,
   inject,
   OnInit,
   PLATFORM_ID,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ServiceRow } from './service-row/service-row';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ServiceCategory } from './models/service-models';
 import { LayoutStateService } from '../layout-state-service';
 import { take } from 'rxjs';
 import { AnalyticsService } from '../analytics-service';
+import { Reveal } from '../reveal.directive';
 
 @Component({
   selector: 'app-services',
-  imports: [ServiceRow, CommonModule],
+  imports: [ServiceRow, Reveal],
   templateUrl: './services.html',
   styleUrl: './services.css',
 })
@@ -32,18 +35,38 @@ export class Services implements OnInit {
   public selectedSection = signal<string>('threading');
   private sectionIds = ['threading', 'hair-cutting', 'bleaching', 'facials', 'waxing', 'nail-care'];
   public serviceCategories = signal<ServiceCategory[]>([]);
-  public isLargeScreen = signal<boolean>(false);
   public layout = inject(LayoutStateService);
   public menuOpen = this.layout.menuOpen;
   public trackingService = inject(AnalyticsService);
   private fragmentToScroll: string | null = null;
+  private tabs = viewChild.required<ElementRef<HTMLElement>>('tabs');
+  public images: Record<string, string> = {
+    threading: 'img/thread.jpg',
+    'hair-cutting': 'hair-cutting.jpg',
+    bleaching: 'img/bleach.jpg',
+    facials: 'img/facial.jpg',
+    waxing: 'img/waxing.jpg',
+    'nail-care': 'img/manicure.jpg',
+  };
+
+  constructor() {
+    // On narrow screens keep the active tab in view as the page scrolls
+    effect(() => {
+      const section = this.selectedSection();
+      const nav = this.tabs().nativeElement;
+      const tab = nav.querySelector<HTMLElement>(`[data-tab="${section}"]`);
+      if (!tab || nav.scrollWidth <= nav.clientWidth) return;
+      const left = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+      nav.scrollTo({ left, behavior: this.scrollBehavior() });
+    });
+  }
+
+  private scrollBehavior(): ScrollBehavior {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
 
   ngOnInit(): void {
     this.trackingService.servicesViewed();
-
-    if (this.isBrowser) {
-      this.isLargeScreen.set(window.innerWidth >= 1024);
-    }
 
     // capture fragment once
     this.route.fragment.pipe(take(1)).subscribe((fragment) => {
@@ -60,7 +83,7 @@ export class Services implements OnInit {
           setTimeout(() => {
             document
               .getElementById(this.fragmentToScroll!)
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              ?.scrollIntoView({ behavior: this.scrollBehavior(), block: 'start' });
           }, 50);
         }
       },
@@ -70,10 +93,11 @@ export class Services implements OnInit {
 
   public navigateToSection(section: string): void {
     if (!this.isBrowser) return;
-    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(section)?.scrollIntoView({ behavior: this.scrollBehavior() });
 
     this.selectedSection.set(section);
-    this.router.navigate([], { fragment: section, replaceUrl: true });
+    // scroll: 'manual' stops the router jumping straight there and cancelling the smooth scroll
+    this.router.navigate([], { fragment: section, replaceUrl: true, scroll: 'manual' });
   }
 
   @HostListener('window:scroll')
@@ -86,17 +110,11 @@ export class Services implements OnInit {
       const rect = el.getBoundingClientRect();
 
       // section is near top of viewport
-      if (rect.top <= 150 && rect.bottom >= 150) {
+      if (rect.top <= 180 && rect.bottom >= 180) {
         this.selectedSection.set(id);
         break;
       }
     }
-  }
-
-  @HostListener('window:resize')
-  onResize() {
-    if (!this.isBrowser) return;
-    this.isLargeScreen.set(window.innerWidth >= 1024);
   }
 
   trackServiceCategoryClicked(categoryName: string) {

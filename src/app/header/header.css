@@ -1,0 +1,50 @@
+.nav-link {
+  padding-block: 0.6rem;
+  background: linear-gradient(var(--color-marigold), var(--color-marigold)) 0 calc(100% - 0.35rem) /
+    0 3px no-repeat;
+  transition: background-size 0.4s var(--ease-glow);
+}
+.nav-link:hover,
+.nav-link.active {
+  background-size: 100% 3px;
+}
+
+.burger {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.6rem;
+}
+.burger span {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--color-ink);
+  transform: translateY(-4px);
+  transition: transform 0.35s var(--ease-glow);
+}
+.burger span + span {
+  transform: translateY(4px);
+}
+.burger.open span {
+  transform: rotate(45deg);
+}
+.burger.open span + span {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    animation: menu-in 0.45s var(--ease-glow);
+  }
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -1,23 +1,291 @@
-/* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
 
-@import 'preline/variants.css';
-@source "../node_modules/preline/dist/*.js";
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Palette comes from the parlour itself: the rose script and black of the logo,
+ * the marigold shop sign, and the aqua salon walls.
+ */
+@theme {
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-display: 'Bodoni Moda', 'Bodoni 72', Didot, serif;
 
-/* Optional Preline UI Datepicker Plugin */
-/* @import "preline/src/plugins/datepicker/styles.css"; */
+  --color-ink: #1a1113;
+  --color-ink-soft: #5c4b4f;
+  --color-blush: #fbe3dc;
+  --color-rose: #f0b8a6;
+  --color-marigold: #f7a325;
+  --color-aqua: #c9ebe7;
 
-/* Plugins */
-/* @plugin "@tailwindcss/forms"; */
-/* @plugin "@tailwindcss/aspect-ratio"; */
+  --ease-glow: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    background: var(--color-marigold);
+    color: var(--color-ink);
+    font-weight: 600;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      transform 0.3s var(--ease-glow);
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  /* Text link whose underline redraws on hover */
+  .link {
+    font-weight: 600;
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    transition: background-size 0.45s var(--ease-glow);
+  }
+  .link:hover {
+    background-size: 0 2px;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid #d9c5c0;
+    border-radius: 0.9rem;
+    background: #fff;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:hover {
+    border-color: var(--color-ink-soft);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 4px var(--color-rose);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Reveal on scroll: classes are added by the appReveal directive */
+  .reveal {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s var(--ease-glow) var(--reveal-delay, 0ms),
+      transform 0.9s var(--ease-glow) var(--reveal-delay, 0ms);
+  }
+
+  /* Page-load entrances */
+  .rise {
+    animation: rise 0.9s var(--ease-glow) var(--d, 0ms) both;
+  }
+  .line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+  }
+  .line > span {
+    display: block;
+    animation: line-up 1s var(--ease-glow) var(--d, 0ms) both;
+  }
+  .unveil {
+    animation: unveil 1.2s var(--ease-glow) var(--d, 0ms) both;
+  }
+
+  /* Scroll-linked effects run off the main thread; browsers without support show the still layout */
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .hero-shift {
+      animation: hero-shift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .strip {
+      animation: strip linear both;
+      animation-timeline: view();
+    }
+    .wordmark {
+      animation: wordmark linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  ::view-transition-old(root) {
+    animation: 0.18s ease both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.4s var(--ease-glow) both page-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Thin bar that fills as the page scrolls */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-marigold);
+    transform-origin: 0 50%;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.16) translateY(-5%);
+  }
+  to {
+    transform: scale(1.16) translateY(5%);
+  }
+}
+@keyframes hero-shift {
+  to {
+    transform: translateY(var(--shift, -4rem));
+  }
+}
+@keyframes strip {
+  from {
+    transform: translateX(6%);
+  }
+  to {
+    transform: translateX(calc(-100% + 90vw));
+  }
+}
+@keyframes wordmark {
+  from {
+    transform: translateY(60%);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Contact form result message */
 .preline-toast-snackbar .mdc-snackbar__surface {
   background: transparent !important;
   box-shadow: none !important;
   padding: 0 !important;
 }
-
 .preline-toast-snackbar.mat-mdc-snack-bar-container {
   background: transparent !important;
   box-shadow: none !important;

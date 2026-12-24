@@ -2,7 +2,7 @@ import { Component, inject, input } from '@angular/core';
 import { AnalyticsService } from '../../analytics-service';
 
 @Component({
-  selector: 'tr[app-service-row]',
+  selector: 'li[app-service-row]',
   imports: [],
   templateUrl: './service-row.html',
   styleUrl: './service-row.css',

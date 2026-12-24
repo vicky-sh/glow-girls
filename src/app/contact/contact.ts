@@ -5,10 +5,12 @@ import { ContactConnectorService } from './contact.connector.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MessageSnackbar } from './message-snackbar/message-snackbar';
 import { AnalyticsService } from '../analytics-service';
+import { OPENING_HOURS, openingStatus } from '../opening-hours';
+import { Reveal } from '../reveal.directive';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormField],
+  imports: [FormField, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })
@@ -16,6 +18,9 @@ export class Contact implements OnInit {
   private contactConnectorService = inject(ContactConnectorService);
   private _snackBar = inject(MatSnackBar);
   public trackingService = inject(AnalyticsService);
+
+  public hours = OPENING_HOURS;
+  public status = openingStatus();
 
   contactModel = signal<ContactModel>({
     firstName: '',

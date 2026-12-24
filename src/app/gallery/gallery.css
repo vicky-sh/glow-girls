@@ -1,0 +1,53 @@
+.lightbox {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+}
+.lightbox::backdrop {
+  background: rgb(26 17 19 / 0.92);
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  transition: background-color 0.3s;
+}
+.round:hover {
+  background: var(--color-marigold);
+}
+.round:focus-visible {
+  outline-color: var(--color-marigold);
+}
+.round svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    animation: photo-in 0.45s var(--ease-glow);
+  }
+  .lightbox[open]::backdrop {
+    animation: fade-in 0.3s ease;
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

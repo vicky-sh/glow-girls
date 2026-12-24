@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid #ead9d4;
+}
+@media (min-width: 640px) {
+  :host {
+    grid-template-columns: 1fr auto auto;
+  }
+}

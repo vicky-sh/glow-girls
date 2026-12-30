@@ -1,0 +1,4 @@
+/* Block level so the sticky header can travel the full page */
+:host {
+  display: block;
+}

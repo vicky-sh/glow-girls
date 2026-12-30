@@ -9,7 +9,7 @@
 
 <nav
   #tabs
-  class="tabs sticky top-16 z-30 overflow-x-auto bg-white shadow-sm"
+  class="tabs sticky top-[calc(4rem+var(--banner-h,0px))] z-30 overflow-x-auto bg-white shadow-sm"
   [class.invisible]="menuOpen()"
   aria-label="Service categories"
 >
@@ -36,10 +36,10 @@
 <div class="wrap space-y-20 py-16 lg:space-y-28 lg:py-24">
   @for (category of serviceCategories(); track category.sectionId) {
     <section
-      class="grid scroll-mt-40 gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16"
+      class="grid scroll-mt-[calc(10rem+var(--banner-h,0px))] gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16"
       [id]="category.sectionId"
     >
-      <div class="self-start lg:sticky lg:top-40">
+      <div class="self-start lg:sticky lg:top-[calc(10rem+var(--banner-h,0px))]">
         <div appReveal class="flex items-center gap-5 lg:block">
           <div class="size-24 shrink-0 overflow-clip rounded-full lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-3xl">
             <img

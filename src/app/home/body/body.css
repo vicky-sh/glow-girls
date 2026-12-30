@@ -19,7 +19,7 @@
 @media (min-width: 768px) {
   .stack-card {
     grid-template: 1fr / 1fr 1fr;
-    height: min(34rem, 100svh - 8rem);
+    height: min(34rem, 100svh - 8rem - var(--banner-h, 0px));
     min-height: 24rem;
   }
 }
@@ -28,7 +28,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
   .stack-item {
     position: sticky;
-    top: calc(5.25rem + var(--i) * 0.5rem);
+    top: calc(var(--banner-h, 0px) + 5.25rem + var(--i) * 0.5rem);
   }
   .stack-item:has(:focus-visible) {
     z-index: 5;

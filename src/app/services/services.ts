@@ -103,6 +103,7 @@ export class Services implements OnInit {
   @HostListener('window:scroll')
   onScroll() {
     if (!this.isBrowser) return;
+    const line = 180 + this.layout.bannerHeight();
     for (const id of this.sectionIds) {
       const el = document.getElementById(id);
       if (!el) continue;
@@ -110,7 +111,7 @@ export class Services implements OnInit {
       const rect = el.getBoundingClientRect();
 
       // section is near top of viewport
-      if (rect.top <= 180 && rect.bottom >= 180) {
+      if (rect.top <= line && rect.bottom >= line) {
         this.selectedSection.set(id);
         break;
       }

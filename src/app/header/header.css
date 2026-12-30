@@ -1,3 +1,12 @@
+/* Zero height: the bar overlays the page, and sticks below any notice banner */
+:host {
+  display: block;
+  position: sticky;
+  top: var(--banner-h, 0px);
+  z-index: 50;
+  height: 0;
+}
+
 .nav-link {
   padding-block: 0.6rem;
   background: linear-gradient(var(--color-marigold), var(--color-marigold)) 0 calc(100% - 0.35rem) /

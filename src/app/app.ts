@@ -3,6 +3,7 @@ import { RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { Home } from './home/home';
 import { Header } from './header/header';
+import { NoticeBanner } from './notice-banner/notice-banner';
 import { Footer } from './footer/footer';
 import { filter } from 'rxjs';
 
@@ -10,7 +11,7 @@ declare let gtag: Function;
 
 @Component({
   selector: 'app-root',
-  imports: [Header, RouterOutlet, Footer],
+  imports: [NoticeBanner, Header, RouterOutlet, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

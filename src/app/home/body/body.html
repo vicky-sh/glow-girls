@@ -183,10 +183,10 @@
 >
   <span
     class="size-2.5 rounded-full"
-    [class]="status.isOpen ? 'pulse bg-green-400' : 'bg-rose'"
+    [class]="isOpen() ? 'pulse bg-green-400' : 'bg-rose'"
   ></span>
   <span
-    >{{ status.isOpen ? 'Open now' : 'Closed now'
+    >{{ isOpen() ? 'Open now' : 'Closed now'
     }}<span class="max-sm:sr-only">: see opening hours</span></span
   >
 </a>

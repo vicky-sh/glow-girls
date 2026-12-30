@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ContactModel } from './models';
 import { email, form, required, FormField } from '@angular/forms/signals';
 import { ContactConnectorService } from './contact.connector.service';
@@ -6,6 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MessageSnackbar } from './message-snackbar/message-snackbar';
 import { AnalyticsService } from '../analytics-service';
 import { OPENING_HOURS, openingStatus } from '../opening-hours';
+import { NoticeService } from '../notice-service';
 import { Reveal } from '../reveal.directive';
 
 @Component({
@@ -20,7 +21,9 @@ export class Contact implements OnInit {
   public trackingService = inject(AnalyticsService);
 
   public hours = OPENING_HOURS;
+  private notice = inject(NoticeService);
   public status = openingStatus();
+  public isOpen = computed(() => this.status.isOpen && !this.notice.closed());
 
   contactModel = signal<ContactModel>({
     firstName: '',

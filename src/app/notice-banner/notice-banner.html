@@ -1,0 +1,43 @@
+<!-- Hidden while the full-screen mobile menu is open -->
+@if (!menuOpen()) {
+  @if (notice.closed(); as text) {
+    <section class="bg-ink text-white" aria-label="Shop closed">
+      <p class="wrap flex items-center justify-center gap-3 py-2 text-sm sm:py-3 sm:text-base font-medium leading-snug">
+        <svg
+          class="size-5 shrink-0 text-rose"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span class="min-w-0 break-words">{{ text }}</span>
+      </p>
+    </section>
+  }
+  @if (notice.offer(); as text) {
+    <section class="bg-marigold text-ink" aria-label="Offer">
+      <p class="wrap flex items-center justify-center gap-3 py-2 text-sm sm:py-3 sm:text-base font-semibold leading-snug">
+        <svg
+          class="size-5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 4v7l9.5 9.5a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8L11 3H4a1 1 0 0 0-1 1z" />
+          <path d="M7.5 7.5h.01" />
+        </svg>
+        <span class="min-w-0 break-words">{{ text }}</span>
+      </p>
+    </section>
+  }
+}

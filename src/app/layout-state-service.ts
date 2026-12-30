@@ -7,6 +7,9 @@ export class LayoutStateService {
   private _menuOpen = signal(false);
   public isLargeScreen = signal<boolean>(false);
 
+  /** Height of the sticky notice banner in px; also available in CSS as --banner-h. */
+  public bannerHeight = signal(0);
+
   constructor() {
     if (typeof window !== 'undefined') {
       this.isLargeScreen.set(window.innerWidth >= 1024);

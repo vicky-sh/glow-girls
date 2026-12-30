@@ -51,7 +51,7 @@
             <dt>
               {{ entry.day }}
               @if (entry.day === status.today) {
-                <span class="font-normal">({{ status.isOpen ? 'open now' : 'closed now' }})</span>
+                <span class="font-normal">({{ isOpen() ? 'open now' : 'closed now' }})</span>
               }
             </dt>
             <dd>{{ entry.hours }}</dd>

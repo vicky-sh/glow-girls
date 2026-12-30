@@ -1,8 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AnalyticsService } from '../../analytics-service';
 import { LayoutStateService } from '../../layout-state-service';
 import { openingStatus } from '../../opening-hours';
+import { NoticeService } from '../../notice-service';
 import { Reveal } from '../../reveal.directive';
 
 @Component({
@@ -14,7 +15,9 @@ import { Reveal } from '../../reveal.directive';
 export class Body implements OnInit {
   public trackingService = inject(AnalyticsService);
   public menuOpen = inject(LayoutStateService).menuOpen;
+  private notice = inject(NoticeService);
   public status = openingStatus();
+  public isOpen = computed(() => this.status.isOpen && !this.notice.closed());
 
   public services = [
     {

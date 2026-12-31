@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import { LayoutStateService } from '../layout-state-service';
 import { AnalyticsService } from '../analytics-service';
 
@@ -19,11 +19,19 @@ export class Header {
   public trackingService = inject(AnalyticsService);
   public scrolled = signal(false);
   public links = [
-    { label: 'Home', path: '/home' },
+    { label: 'Home', path: '/' },
     { label: 'Services', path: '/services' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'Contact', path: '/contact' },
   ];
+
+  // "/" is the start of every path, so only an exact match counts
+  public activeOptions: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored',
+  };
 
   onScroll(): void {
     this.scrolled.set(window.scrollY > 24);

@@ -1,4 +1,5 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { ContactModel } from './models';
 import { email, form, required, FormField } from '@angular/forms/signals';
 import { ContactConnectorService } from './contact.connector.service';
@@ -22,8 +23,9 @@ export class Contact implements OnInit {
 
   public hours = OPENING_HOURS;
   private notice = inject(NoticeService);
-  public status = openingStatus();
-  public isOpen = computed(() => this.status.isOpen && !this.notice.closed());
+  /** Null in the prerendered HTML, which cannot know the visitor's time. */
+  public status = isPlatformBrowser(inject(PLATFORM_ID)) ? openingStatus() : null;
+  public isOpen = computed(() => !!this.status?.isOpen && !this.notice.closed());
 
   contactModel = signal<ContactModel>({
     firstName: '',

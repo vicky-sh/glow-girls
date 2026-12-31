@@ -1,6 +1,6 @@
 import {
+  afterRenderEffect,
   Component,
-  effect,
   ElementRef,
   HostListener,
   inject,
@@ -51,7 +51,7 @@ export class Services implements OnInit {
 
   constructor() {
     // On narrow screens keep the active tab in view as the page scrolls
-    effect(() => {
+    afterRenderEffect(() => {
       const section = this.selectedSection();
       const nav = this.tabs().nativeElement;
       const tab = nav.querySelector<HTMLElement>(`[data-tab="${section}"]`);

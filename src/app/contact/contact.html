@@ -46,11 +46,11 @@
         @for (entry of hours; track entry.day) {
           <div
             class="flex justify-between rounded-full px-5 py-2"
-            [class]="entry.day === status.today ? 'bg-aqua font-semibold' : ''"
+            [class]="entry.day === status?.today ? 'bg-aqua font-semibold' : ''"
           >
             <dt>
               {{ entry.day }}
-              @if (entry.day === status.today) {
+              @if (entry.day === status?.today) {
                 <span class="font-normal">({{ isOpen() ? 'open now' : 'closed now' }})</span>
               }
             </dt>

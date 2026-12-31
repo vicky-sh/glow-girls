@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, interval, map, Observable, startWith, switchMap, timeout } from 'rxjs';
 
@@ -30,6 +31,9 @@ export class NoticeService {
   public offer = this._offer.asReadonly();
 
   constructor() {
+    // Notices change without a rebuild, so they must not end up in the prerendered HTML
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+
     // Loads on every visit, then every 24 hours for pages left open
     interval(REFRESH_MS)
       .pipe(

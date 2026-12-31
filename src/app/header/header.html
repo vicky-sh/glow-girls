@@ -8,7 +8,7 @@
     [class]="scrolled() ? 'h-16' : 'h-20'"
     aria-label="Main"
   >
-    <a class="flex items-center gap-3" routerLink="/home" (click)="closeMenu()">
+    <a class="flex items-center gap-3" routerLink="/" (click)="closeMenu()">
       <img
         src="ggp.png"
         alt=""
@@ -22,7 +22,7 @@
 
     <div class="hidden md:flex items-center gap-7">
       @for (link of links; track link.path) {
-        <a class="nav-link font-medium" [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <a class="nav-link font-medium" [routerLink]="link.path" routerLinkActive="active" [routerLinkActiveOptions]="activeOptions" ariaCurrentWhenActive="page">
           {{ link.label }}
         </a>
       }
@@ -61,6 +61,7 @@
             [style.--d]="80 + i * 60 + 'ms'"
             [routerLink]="link.path"
             routerLinkActive="underline decoration-marigold decoration-4 underline-offset-8"
+            [routerLinkActiveOptions]="activeOptions"
             ariaCurrentWhenActive="page"
             (click)="closeMenu()"
           >

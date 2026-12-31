@@ -11,7 +11,8 @@
         <span class="line"><span style="--d: 120ms">Our Passion</span></span>
       </h1>
       <p class="rise mt-6 max-w-md text-xl font-medium" style="--d: 350ms">
-        Enhancing your natural beauty with care and expertise.
+        Ladies' beauty parlour in Santoshpur, Kolkata, enhancing your natural beauty with care and
+        expertise.
       </p>
       <p class="rise mt-3 max-w-md text-lg text-ink-soft" style="--d: 430ms">
         From everyday self-care to special occasions, we offer beauty services that feel personal,
@@ -183,10 +184,10 @@
 >
   <span
     class="size-2.5 rounded-full"
-    [class]="isOpen() ? 'pulse bg-green-400' : 'bg-rose'"
+    [class]="!status ? '' : isOpen() ? 'pulse bg-green-400' : 'bg-rose'"
   ></span>
   <span
-    >{{ isOpen() ? 'Open now' : 'Closed now'
+    >{{ !status ? 'Visiting us' : isOpen() ? 'Open now' : 'Closed now'
     }}<span class="max-sm:sr-only">: see opening hours</span></span
   >
 </a>

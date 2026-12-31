@@ -1,4 +1,5 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AnalyticsService } from '../../analytics-service';
 import { LayoutStateService } from '../../layout-state-service';
@@ -16,8 +17,9 @@ export class Body implements OnInit {
   public trackingService = inject(AnalyticsService);
   public menuOpen = inject(LayoutStateService).menuOpen;
   private notice = inject(NoticeService);
-  public status = openingStatus();
-  public isOpen = computed(() => this.status.isOpen && !this.notice.closed());
+  /** Null in the prerendered HTML, which cannot know the visitor's time. */
+  public status = isPlatformBrowser(inject(PLATFORM_ID)) ? openingStatus() : null;
+  public isOpen = computed(() => !!this.status?.isOpen && !this.notice.closed());
 
   public services = [
     {
